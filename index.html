@@ -36,7 +36,7 @@
             position: relative;
         }
 
-        /* --- ARKA PLAN (BEĞENDİĞİN SAP TASARIMI KORUNDU) --- */
+        /* --- ARKA PLAN --- */
         body::before {
             content: "";
             position: absolute;
@@ -45,7 +45,7 @@
             transform: translate(-50%, -50%);
             width: 75vw;
             height: 75vh;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23bf365a' stroke-width='1.2' opacity='0.15'%3E%3Cg transform='rotate(45 50 50)'%3E%3Cpath d='M50 50 C 25 25, 25 0, 50 12 C 75 0, 75 25, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 25, 100 25, 88 50 C 100 75, 75 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 75, 75 100, 50 88 C 25 100, 25 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 25 75, 0 75, 12 50 C 0 25, 25 25, 50 50 Z' /%3E%3C/g%3E%3Cpath d='M 50 50 C 50 75, 50 85, 68 102' stroke-linecap='round' /%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23bf365a' stroke-width='1.2' opacity='0.25'%3E%3Cg transform='rotate(45 50 50)'%3E%3Cpath d='M50 50 C 25 25, 25 0, 50 12 C 75 0, 75 25, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 25, 100 25, 88 50 C 100 75, 75 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 75, 75 100, 50 88 C 25 100, 25 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 25 75, 0 75, 12 50 C 0 25, 25 25, 50 50 Z' /%3E%3C/g%3E%3Cpath d='M 50 50 C 50 75, 50 85, 68 102' stroke-linecap='round' /%3E%3C/svg%3E");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -142,7 +142,7 @@
             transform: scale(0.98);
         }
 
-        /* --- NOT OKUMA EKRANI --- */
+        /* --- NOT --- */
         #note-read-screen {
             justify-content: center;
         }
@@ -355,7 +355,7 @@
     </div>
 
     <script>
-        // --- VERİ --- (Notlarınızı buraya ekleyin)
+        // --- NOTLAR --- 
         let allNotes = [
             { id: 1, date: "15.08.2024", text: "Seninle ilk kahve içtiğimiz gün, zamanın nasıl geçtiğini anlamamıştım. Gözlerinin içine baktığımda huzuru buldum." },
             { id: 2, date: "20.11.2024", text: "Doğum gününde o kadar şaşırdın ki, yüzündeki o masum ifade dünyalara bedeldi. İyi ki doğdun sevgilim." },
@@ -366,7 +366,7 @@
 
         let availableIndices = [...Array(allNotes.length).keys()];
         let unlockedIndices = [];
-        let isGameFinished = false; // Oyun bitti mi bayrağı
+        let isGameFinished = false;
         const finalMessageText = "Seni Çok Seviyorum! ❤️";
         const finalMessageDate = "❤️ 1.5 YILIMIZ ❤️";
 
@@ -386,7 +386,6 @@
         updateCounter();
 
         function updateCounter() {
-            // Final notu (ID 999) hariç sayaç
             const unlockedCount = unlockedIndices.filter(i => allNotes[i] && allNotes[i].id !== 999).length;
             const totalCount = allNotes.filter(n => n.id !== 999).length;
             
@@ -402,10 +401,9 @@
         function navigateTo(screenName) {
             menuOverlay.classList.remove('menu-open');
             
-            // Eğer Ana Sayfaya dönülüyorsa ve oyun bittiyse
             if (screenName === 'home' && isGameFinished) {
-                 revealBtn.style.display = 'block'; // Buton görünür kalsın
-                 revealBtn.innerText = "Sürprizi Gör ❤️"; // Buton yazısı değişsin
+                 revealBtn.style.display = 'block';
+                 revealBtn.innerText = "Sürprizi Gör ❤️";
                  addFinalNoteToArchive();
             }
 
@@ -421,7 +419,6 @@
         }
 
         function addFinalNoteToArchive() {
-            // Zaten ekliyse tekrar ekleme
             if (unlockedIndices.find(i => allNotes[i] && allNotes[i].id === 999)) return;
 
             const finalNoteId = 999;
@@ -430,18 +427,16 @@
         }
 
         function openNewNote() {
-            // EĞER OYUN BİTTİYSE, FİNAL NOTUNU GÖSTER (Normal not yerine)
             if (isGameFinished || availableIndices.length === 0) {
                 activeNoteDate.innerText = finalMessageDate;
                 activeNoteContent.innerText = finalMessageText;
                 navigateTo('note');
-                // Arşive ekleme işlemini navigateTo('home')'a dönüşte veya burada garanti edebiliriz
                 addFinalNoteToArchive();
-                isGameFinished = true; // Garanti olsun
+                isGameFinished = true;
                 return;
             }
 
-            // NORMAL NOT SEÇİMİ
+            // RASTGELE NOT SEÇİMİ
             const randomIndex = Math.floor(Math.random() * availableIndices.length);
             const noteIndex = availableIndices[randomIndex];
             const note = allNotes[noteIndex];
@@ -459,7 +454,6 @@
             
             updateCounter();
 
-            // Eğer notlar bittiyse bayrağı kaldır
             if (availableIndices.length === 0) {
                 isGameFinished = true;
             }
