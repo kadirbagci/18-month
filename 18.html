@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Not Arşivi</title>
+    
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23bf365a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(45 50 50)'%3E%3Cpath d='M50 50 C 28 25, 28 2, 50 14 C 72 2, 72 25, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 28, 98 28, 86 50 C 98 72, 75 72, 50 50 Z' /%3E%3Cpath d='M50 50 C 72 75, 72 98, 50 86 C 28 98, 28 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 25 72, 2 72, 14 50 C 2 28, 25 28, 50 50 Z' /%3E%3Cpath d='M 53 53 C 65 80, 95 80, 125 115' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E">
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdf8f9;
+            --accent-color: #bf365a;
+            --accent-gradient: linear-gradient(135deg, #bf365a 0%, #d85c7f 100%);
+            --text-color: #5d4046;
+            --menu-bg: rgba(255, 255, 255, 0.98);
+            --menu-btn-bg: rgba(240, 230, 235, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- ARKA PLAN (BEĞENDİĞİN SAP TASARIMI KORUNDU) --- */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 75vw;
+            height: 75vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23bf365a' stroke-width='1.2' opacity='0.15'%3E%3Cg transform='rotate(45 50 50)'%3E%3Cpath d='M50 50 C 25 25, 25 0, 50 12 C 75 0, 75 25, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 25, 100 25, 88 50 C 100 75, 75 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 75 75, 75 100, 50 88 C 25 100, 25 75, 50 50 Z' /%3E%3Cpath d='M50 50 C 25 75, 0 75, 12 50 C 0 25, 25 25, 50 50 Z' /%3E%3C/g%3E%3Cpath d='M 50 50 C 50 75, 50 85, 68 102' stroke-linecap='round' /%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- ÜST BAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .menu-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--accent-color);
+            transition: transform 0.2s;
+            stroke-width: 2.5px; 
+        }
+
+        .menu-icon:hover {
+            transform: scale(1.1);
+        }
+
+        #counter {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            background: rgba(191, 54, 90, 0.05);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* --- EKRANLAR GENEL --- */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 100px 20px 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            overflow-y: auto;
+        }
+
+        .active-screen {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        /* --- ANA SAYFA --- */
+        #home-screen {
+            justify-content: center;
+            text-align: center;
+        }
+
+        #reveal-btn {
+            position: relative;
+            padding: 1.4rem 3.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            font-weight: 600;
+            color: white;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(191, 54, 90, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+
+        #reveal-btn:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 15px 40px rgba(191, 54, 90, 0.35);
+        }
+
+        #reveal-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- NOT OKUMA EKRANI --- */
+        #note-read-screen {
+            justify-content: center;
+        }
+
+        .note-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            margin: auto;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .note-date-display {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            opacity: 0.7;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .note-content {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            font-weight: 500;
+            line-height: 1.7;
+            color: var(--accent-color);
+        }
+
+        /* --- ARŞİV EKRANI --- */
+        #archive-screen {
+            justify-content: flex-start;
+        }
+
+        .archive-list {
+            width: 100%;
+            max-width: 600px;
+            padding-bottom: 50px;
+        }
+
+        .archive-item {
+            background: white;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            overflow: hidden;
+            transition: transform 0.2s;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .archive-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .archive-date {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        .toggle-icon {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            font-weight: bold;
+        }
+
+        .archive-text {
+            display: none;
+            padding: 5px 25px 25px 25px;
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- MENÜ --- */
+        #menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--menu-bg);
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            transform: scale(0.95);
+        }
+
+        #menu-overlay.menu-open {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+            width: 80%;
+            max-width: 350px;
+        }
+
+        .menu-link {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 25px;
+            transition: all 0.2s;
+            background: var(--menu-btn-bg);
+        }
+
+        .menu-link:hover {
+            color: var(--accent-color);
+            background: rgba(191, 54, 90, 0.08);
+        }
+
+        .close-menu-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 15px rgba(191, 54, 90, 0.3);
+            border: none;
+        }
+
+        .close-menu-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(191, 54, 90, 0.4);
+        }
+
+        #menu-counter {
+            margin-top: 40px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            opacity: 0.3;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .note-card { padding: 40px 25px; }
+            body::before { width: 90vw; height: 90vh; opacity: 0.15; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8H20M4 16H12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div id="counter">0/0</div>
+    </nav>
+
+    <div id="menu-overlay">
+        <div class="close-menu-btn" onclick="toggleMenu()">✕</div>
+        <div class="menu-links">
+            <div class="menu-link" onclick="navigateTo('home')">Ana Sayfa</div>
+            <div class="menu-link" onclick="navigateTo('archive')">Not Arşivi</div>
+        </div>
+        <div id="menu-counter">0/0</div>
+    </div>
+
+    <div id="home-screen" class="screen active-screen">
+        <button id="reveal-btn" onclick="openNewNote()">Beni ufak bir gezintiye çıkar</button>
+    </div>
+
+    <div id="note-read-screen" class="screen">
+        <div class="note-card">
+            <div id="active-note-date" class="note-date-display"></div>
+            <div id="active-note-content" class="note-content"></div>
+        </div>
+    </div>
+
+    <div id="archive-screen" class="screen">
+        <h2 style="color:var(--accent-color); margin-bottom:30px; font-size: 1.8rem; font-weight: 700; text-align: center;">Not Arşivi</h2>
+        <div id="archive-container" class="archive-list"></div>
+    </div>
+
+    <script>
+        // --- VERİ --- (Notlarınızı buraya ekleyin)
+        let allNotes = [
+            { id: 1, date: "15.08.2024", text: "Seninle ilk kahve içtiğimiz gün, zamanın nasıl geçtiğini anlamamıştım. Gözlerinin içine baktığımda huzuru buldum." },
+            { id: 2, date: "20.11.2024", text: "Doğum gününde o kadar şaşırdın ki, yüzündeki o masum ifade dünyalara bedeldi. İyi ki doğdun sevgilim." },
+            { id: 3, date: "01.01.2025", text: "Yeni yıla girerken dilek tutmanı izlemek benim için en güzel hediyeydi. Benim dileğim zaten yanımdaydı." },
+            { id: 4, date: "14.02.2025", text: "Sevgililer gününde o küçük restoranda yediğimiz yemek ve gülüşlerin hala aklımda. Her günümüz böyle olsun." },
+            { id: 5, date: "10.05.2025", text: "Sahildeki uzun yürüyüşümüzde kurduğumuz hayallerin teker teker gerçekleşmesi dileğiyle. Elini hiç bırakmayacağım." }
+        ];
+
+        let availableIndices = [...Array(allNotes.length).keys()];
+        let unlockedIndices = [];
+        let isGameFinished = false; // Oyun bitti mi bayrağı
+        const finalMessageText = "Seni Çok Seviyorum! ❤️";
+        const finalMessageDate = "❤️ 1.5 YILIMIZ ❤️";
+
+        const screens = {
+            home: document.getElementById('home-screen'),
+            note: document.getElementById('note-read-screen'),
+            archive: document.getElementById('archive-screen')
+        };
+        const menuOverlay = document.getElementById('menu-overlay');
+        const counterEl = document.getElementById('counter');
+        const menuCounterEl = document.getElementById('menu-counter');
+        const activeNoteContent = document.getElementById('active-note-content');
+        const activeNoteDate = document.getElementById('active-note-date');
+        const archiveContainer = document.getElementById('archive-container');
+        const revealBtn = document.getElementById('reveal-btn');
+
+        updateCounter();
+
+        function updateCounter() {
+            // Final notu (ID 999) hariç sayaç
+            const unlockedCount = unlockedIndices.filter(i => allNotes[i] && allNotes[i].id !== 999).length;
+            const totalCount = allNotes.filter(n => n.id !== 999).length;
+            
+            const text = `${unlockedCount}/${totalCount}`;
+            counterEl.innerText = text;
+            menuCounterEl.innerText = text;
+        }
+
+        function toggleMenu() {
+            menuOverlay.classList.toggle('menu-open');
+        }
+
+        function navigateTo(screenName) {
+            menuOverlay.classList.remove('menu-open');
+            
+            // Eğer Ana Sayfaya dönülüyorsa ve oyun bittiyse
+            if (screenName === 'home' && isGameFinished) {
+                 revealBtn.style.display = 'block'; // Buton görünür kalsın
+                 revealBtn.innerText = "Sürprizi Gör ❤️"; // Buton yazısı değişsin
+                 addFinalNoteToArchive();
+            }
+
+            Object.values(screens).forEach(el => {
+                el.classList.remove('active-screen');
+                el.style.opacity = 0;
+            });
+            const target = screens[screenName];
+            target.classList.add('active-screen');
+            setTimeout(() => { target.style.opacity = 1; }, 50);
+            
+            if(screenName === 'archive') renderArchive();
+        }
+
+        function addFinalNoteToArchive() {
+            // Zaten ekliyse tekrar ekleme
+            if (unlockedIndices.find(i => allNotes[i] && allNotes[i].id === 999)) return;
+
+            const finalNoteId = 999;
+            allNotes.push({ id: finalNoteId, date: finalMessageDate, text: finalMessageText });
+            unlockedIndices.push(allNotes.length - 1);
+        }
+
+        function openNewNote() {
+            // EĞER OYUN BİTTİYSE, FİNAL NOTUNU GÖSTER (Normal not yerine)
+            if (isGameFinished || availableIndices.length === 0) {
+                activeNoteDate.innerText = finalMessageDate;
+                activeNoteContent.innerText = finalMessageText;
+                navigateTo('note');
+                // Arşive ekleme işlemini navigateTo('home')'a dönüşte veya burada garanti edebiliriz
+                addFinalNoteToArchive();
+                isGameFinished = true; // Garanti olsun
+                return;
+            }
+
+            // NORMAL NOT SEÇİMİ
+            const randomIndex = Math.floor(Math.random() * availableIndices.length);
+            const noteIndex = availableIndices[randomIndex];
+            const note = allNotes[noteIndex];
+
+            // İçeriği Doldur
+            activeNoteDate.innerText = note.date;
+            activeNoteContent.innerText = note.text;
+            
+            // Not ekranına git
+            navigateTo('note');
+
+            // Listeleri güncelle
+            availableIndices.splice(randomIndex, 1);
+            unlockedIndices.push(noteIndex);
+            
+            updateCounter();
+
+            // Eğer notlar bittiyse bayrağı kaldır
+            if (availableIndices.length === 0) {
+                isGameFinished = true;
+            }
+        }
+
+        function renderArchive() {
+            archiveContainer.innerHTML = "";
+            const unlockedNotes = unlockedIndices.map(i => allNotes[i]);
+            unlockedNotes.sort((a, b) => b.id - a.id);
+
+            unlockedNotes.forEach(note => {
+                const item = document.createElement('div');
+                item.className = 'archive-item';
+                const dateStyle = note.id === 999 ? 'color: var(--accent-color); font-size: 1.1rem;' : '';
+                
+                item.innerHTML = `
+                    <div class="archive-header" onclick="toggleArchiveDetail(this)">
+                        <span class="archive-date" style="${dateStyle}">${note.date}</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="archive-text">${note.text}</div>
+                `;
+                archiveContainer.appendChild(item);
+            });
+        }
+
+        function toggleArchiveDetail(el) {
+            const content = el.nextElementSibling;
+            const icon = el.querySelector('.toggle-icon');
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.innerText = '+';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.display = 'block';
+                icon.innerText = '-';
+                icon.style.transform = 'rotate(135deg)';
+            }
+        }
+    </script>
+</body>
+</html>
